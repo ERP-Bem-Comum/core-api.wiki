@@ -37,7 +37,7 @@ O mapa de navegação do repositório para responder *"onde eu procuro isso?"*:
 | **Como clonar, dar *setup* e rodar?** | `README.md` |
 | **Quais regras se aplicam a este arquivo?** | `.claude/rules/` *(injetadas passivamente)* |
 | **Por que escolhemos MySQL e não Postgres?** | `handbook/architecture/adr/0020` |
-| **Por que Fastify? Onde está a CLI?** | ADR-0025 e ADR-0037 *(CLI depreciada)* |
+| **Por que Fastify? Onde está a CLI?** | ADR-0025 e ADR-0037 *(CLI embutida **retirada** — não existe `cli/` em `src/`)* |
 | **Por que usamos `pnpm` e nunca `npm`?** | ADR-0029 |
 | **Como a borda HTTP valida entradas?** | ADR-0027 *(*Contract-first* com Zod, OpenAPI)* |
 | **Esse problema já foi investigado antes?** | `handbook/inquiries/` |
@@ -50,7 +50,9 @@ As regras moram em `.claude/rules/` e entram no contexto automaticamente quando 
 
 > [!WARNING]
 > **Elas só são ativadas via `Read`/`Edit`/`Write`.**
-> Inspecionar código via shell (`cat`, `head`, `grep`) burla esse mecanismo. Quem opera lendo arquivos exclusivamente pelo terminal trabalha no escuro, sem o *harness* de segurança.
+> Ler um arquivo de código com `cat` ou `head` não carrega regra nenhuma — quem inspeciona o repositório assim trabalha no escuro, sem o *harness*. O hook `block-bash-file-io.sh` recusa essa forma, e recusa também a escrita por `sed -i` ou `> arquivo.ts`, que fura o Prettier do `PostToolUse`.
+>
+> Buscar **não** é ler: `cat x.ts | grep` e qualquer *pipeline* seguem liberados de propósito, assim como `git show` e caminhos fora do repositório.
 
 ---
 
@@ -59,7 +61,7 @@ As regras moram em `.claude/rules/` e entram no contexto automaticamente quando 
 Estas diretrizes têm como fonte primária o `CLAUDE.md`. Estão refletidas aqui apenas como **ponteiros**, nunca como cópia: a fonte de verdade continua sendo lá.
 
 - **Verdade Absoluta:** O código é a verdade sobre o estado atual; o ADR é a verdade sobre as decisões. *Divergências são defeitos estruturais a corrigir, não textos a embelezar.*
-- **Tolerância Zero a Regressões:** Quebrou um teste na *pipeline*, a correção é imediata. A justificativa *"já estava quebrado"* não encerra o turno.
+- **Tolerância Zero a Regressões:** **Qualquer** vermelho — teste, `lint`, `typecheck`, *hook* ou *build* — é regressão a corrigir agora, tenha ou não sido causado pelo diff atual. A justificativa *"já estava quebrado"* não encerra o turno.
 - **Idioma e Nomenclatura:** Código em Inglês (EN), prosa em PT-BR com acentuação correta. O *Bounded Context* se chama `contracts`; o modelo se chama Contrato. **Jamais escreva `modules/contratos/`.**
 - **Segurança Pública:** *Issues*, PRs, *commits* e comentários têm leitura pública. É terminantemente **proibido** *comitar* hosts internos, IPs, credenciais, chaves de API ou dados reais de clientes (PII).
 
