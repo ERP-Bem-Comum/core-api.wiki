@@ -42,7 +42,7 @@ O mapa de navegação do repositório para responder *"onde eu procuro isso?"*:
 | **Como a borda HTTP valida entradas?** | ADR-0027 *(*Contract-first* com Zod, OpenAPI)* |
 | **Esse problema já foi investigado antes?** | `handbook/inquiries/` |
 | **O que foi feito naquela sessão específica?** | `pnpm run logbook` |
-| **O que significa este termo de negócio?** | **Glossário** *(nesta wiki)* |
+| **O que significa este termo de negócio?** | [**Glossário**](Glossario) *(nesta wiki)* |
 
 ### 🎯 Escopo das regras por caminho
 
@@ -76,3 +76,10 @@ Estas diretrizes têm como fonte primária o `CLAUDE.md`. Estão refletidas aqui
 5. **Sincronize sempre:** Após qualquer edição via interface web, traga as mudanças da nuvem para o disco local:
    ```bash
    pnpm run wiki:sync
+   ```
+
+---
+
+## 📚 Páginas
+
+- [**Glossário**](Glossario) — o vocabulário do negócio em PT-BR e o nome que ele tem no código, por módulo, com os prefixos de tabela e os erros comuns de tradução.
